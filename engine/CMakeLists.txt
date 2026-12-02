@@ -10,6 +10,7 @@ add_library(
 
     src/core/Application.cpp
     src/core/Window.cpp
+    src/core/Screen.cpp
 
     src/input/InputManager.cpp
 
@@ -70,7 +71,7 @@ add_library(
 
     platform/opengl/buffer/Buffer.cpp
     platform/opengl/array/VertexArray.cpp
-    src/core/Screen.cpp
+    src/physics/collision/Collisions2D.cpp
 )
 
 # Namespaced alias, so consumers can write `target_link_libraries(game PRIVATE forge2d::forge2d)`.

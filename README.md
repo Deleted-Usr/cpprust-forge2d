@@ -235,6 +235,7 @@ The tests use only the standard library, with no external test framework.
 Design notes live in `docs/`:
 
 - [`Rendering.md`](docs/Rendering.md): how the renderer is structured
+- [`Collision.md`](docs/Collision.md): circle and box overlap tests
 - [`OpenGLRenderer.md`](docs/markdown/OpenGLRenderer.md): the OpenGL backend and batching
 - [`OpenGLvsVulkan.md`](docs/markdown/OpenGLvsVulkan.md): graphics API comparison
 - [`Camera2DGameCodeSyntax.md`](docs/markdown/Camera2DGameCodeSyntax.md): camera usage from game code
