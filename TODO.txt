@@ -3,15 +3,5 @@
 //  Allow users to use raw OpenGL calls in their games
 //  Kotlin Scripting Frontend
 //  Add basic 3D functionality???
-//  Add a method that allows for one time calls on a cool down (void oneTime() in app config, oneTime.setCooldown(...))
 //  Built-in UI using the renderer and input system (based off of Java version)
 //  Built-in debug panel
-
-// TODO -
-//  A one shot method that can be called from anywhere in game code that executes once
-//  and never again until called, or executes on a timer.
-//  ----------------------------------------------------------------------------------
-//  The syntax would look something like this:
-//  in main, users call oneShot.setCooldown(0.5f, isRepeating = true);
-//  This would set the cooldown, and sets the repeating option.
-//  If true, the method would be called repeatedly based on the cooldown.

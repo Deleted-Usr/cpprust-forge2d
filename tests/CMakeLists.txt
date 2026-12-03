@@ -22,6 +22,12 @@ add_executable(forge2d-collision-tests CollisionTests.cpp)
 target_link_libraries(forge2d-collision-tests PRIVATE forge2d)
 add_test(NAME forge2d-collision COMMAND forge2d-collision-tests)
 
+# --- OneShot Tests --- #
+add_executable(forge2d-oneshot-tests OneShotTests.cpp)
+
+target_link_libraries(forge2d-oneshot-tests PRIVATE forge2d)
+add_test(NAME forge2d-oneshot COMMAND forge2d-oneshot-tests)
+
 # --- Asset Manager Tests --- #
 add_executable(forge2d-image-tests ImageTests.cpp)
 

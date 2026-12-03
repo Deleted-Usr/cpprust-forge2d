@@ -23,6 +23,7 @@ add_library(
 
     src/time/Time.cpp
     src/time/Clock.cpp
+    src/time/OneShot.cpp
 
     # --------------------------------------------------------
     # Graphics

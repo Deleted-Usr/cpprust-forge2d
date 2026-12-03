@@ -20,6 +20,9 @@ be instantiated.
 inclusive and `max` exclusive using `std::random_device`.
 - `randomInt(int min, int max)`: new method in `Math.hpp` used to generate a random integer between `min` inclusive
 and `max` inclusive using `std::random_device`.
+- `time::OneShot`: wraps a callback that runs once per `trigger()`, then not again until its cooldown has passed.
+`setCooldown(seconds, repeating)` can instead make it run every `seconds` once triggered, until `stop()` or `reset()`.
+Time advances through `update(deltaTime)`, so it stays in step with the game loop.
 
 #### Rendering
 - `Renderer2D::drawText()` with font reference and pointer overloads, position, size and colour. Text uses the current
