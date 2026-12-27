@@ -5,3 +5,17 @@
 //  Add basic 3D functionality???
 //  Built-in UI using the renderer and input system (based off of Java version)
 //  Built-in debug panel
+//  New proposed project structure
+//  When implementing 3D, target low-poly/psx-style games to being with
+
+Engine Systems from Unreal Engine 5, Unity, and Godot:
+ - Unreal Engine 5: Input System
+    - Input Mapping Contexts
+    - Being able to assign multiple mapping contexts to an object
+ - Unreal Engine 5: C++ Macros
+    - Unreal Header Tool
+    - Mostly for the optional Forge Editor, making a value as FPROPERTY(...) will expose it to the editor.
+    - TEXT(...) like macro for string encoding and localisation
+ - Godot 4: Animation Systems
+    - Single AnimationPlayer under an object, code calls anim.play("myAnim")
+    - Same style sequencer/timeline from Godot
