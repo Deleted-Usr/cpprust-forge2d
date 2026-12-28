@@ -11,7 +11,7 @@ int main()
             .window {
                 .title = "Forge2D Shoot Em' Up",
 
-                .width = 400,
+                .width  = 400,
                 .height = 650,
 
                 .clearColour = forge::colours::White,

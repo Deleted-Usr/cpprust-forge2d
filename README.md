@@ -80,10 +80,18 @@ cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug
 |--------------------------|---------|---------------------------------|
 | `FORGE2D_BUILD_PLATFORMER` | `ON`  | Build the platformer game       |
 | `FORGE2D_BUILD_SHMUP`      | `ON`  | Build the shoot 'em up game     |
+| `FORGE2D_BUILD_PONG`       | `ON`  | Build local two-player Pong     |
 | `FORGE2D_BUILD_EXAMPLES`   | `ON`  | Build the sandbox example       |
 | `FORGE2D_BUILD_TESTS`      | `OFF` | Build the test executables      |
 
 The games and examples default to `OFF` when Forge2D is added to another project.
+
+### Playing Pong
+
+Build the `ping-pong` target and run it from the build's `bin` directory so the
+game can find its font and Debug shaders. Use **W/S** for the left paddle and
+**Up/Down** for the right. Press **Space** to serve or start a rematch.
+The first player to seven wins. Hit near a paddle's end to angle the return.
 
 ## Using Forge2D in your project
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <forge2d/graphics/Renderer2D.hpp>
-#include <forge2d/physics/collision/Circle.hpp>
+#include <forge2d/physics/collision/Collider2D.hpp>
 
 class Enemy
 {
@@ -15,12 +15,9 @@ class Enemy
         static constexpr float getRadius() { return 15.0f; }
 
         [[nodiscard]]
-        forge::physics::collision::Circle getCollider() const
+        forge::physics::Collider2D getCollider() const
         {
-            return {
-                .centre = getPosition(),
-                .radius = getRadius(),
-            };
+            return forge::physics::Collider2D::circle({ .radius = getRadius() }).withPosition(getPosition());
         }
 
     private:

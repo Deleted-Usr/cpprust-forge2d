@@ -7,6 +7,7 @@
 //  Built-in debug panel
 //  New proposed project structure
 //  When implementing 3D, target low-poly/psx-style games to being with
+//  Sprite Sheet Animation type (public SheetAnimation spriteAnimation;)
 
 Engine Systems from Unreal Engine 5, Unity, and Godot:
  - Unreal Engine 5: Input System

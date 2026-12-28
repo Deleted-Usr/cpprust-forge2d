@@ -51,6 +51,12 @@ option(
 )
 
 option(
+    FORGE2D_BUILD_PONG
+    "Build pong"
+    ${PROJECT_IS_TOP_LEVEL}
+)
+
+option(
     FORGE2D_BUILD_EXAMPLES
     "Build Forge2D examples"
     ${PROJECT_IS_TOP_LEVEL}
@@ -86,6 +92,10 @@ endif()
 
 if (FORGE2D_BUILD_SHMUP)
     add_subdirectory(games/shmup)
+endif()
+
+if (FORGE2D_BUILD_PONG)
+    add_subdirectory(games/pong)
 endif()
 
 # ------------------------------------------------------------

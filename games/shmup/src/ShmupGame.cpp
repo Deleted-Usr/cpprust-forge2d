@@ -1,7 +1,6 @@
 #include "ShmupGame.hpp"
 
 #include <forge2d/core/Screen.hpp>
-#include <forge2d/physics/collision/Collisions2D.hpp>
 
 void ShmupGame::onStart(forge::AssetManager &assetManager)
 {
@@ -61,12 +60,10 @@ void ShmupGame::handleCollisions()
     {
         if (!bullet.isActive()) continue;
 
-        const auto hit = std::ranges::find_if(enemies, [&bullet](const Enemy& enemy)
+        const auto collider = bullet.getCollider();
+        const auto hit = std::ranges::find_if(enemies, [&collider](const Enemy& enemy)
         {
-            return forge::physics::collision::intersects(
-                bullet.getCollider(),
-                enemy.getCollider()
-            );
+            return collider.intersects(enemy.getCollider());
         });
 
         if (hit != enemies.end())

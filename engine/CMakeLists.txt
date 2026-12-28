@@ -72,7 +72,7 @@ add_library(
 
     platform/opengl/buffer/Buffer.cpp
     platform/opengl/array/VertexArray.cpp
-    src/physics/collision/Collisions2D.cpp
+    src/physics/collision/internal/Collisions2D.cpp
     src/physics/collision/Collider2D.cpp
 )
 

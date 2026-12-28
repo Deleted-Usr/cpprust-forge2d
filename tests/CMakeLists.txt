@@ -22,6 +22,13 @@ add_executable(forge2d-collision-tests CollisionTests.cpp)
 target_link_libraries(forge2d-collision-tests PRIVATE forge2d)
 add_test(NAME forge2d-collision COMMAND forge2d-collision-tests)
 
+if(FORGE2D_BUILD_PONG)
+    add_executable(forge2d-pong-tests PongTests.cpp ../games/pong/src/PongMatch.cpp)
+    target_include_directories(forge2d-pong-tests PRIVATE ../games/pong/src)
+    target_link_libraries(forge2d-pong-tests PRIVATE forge2d)
+    add_test(NAME forge2d-pong COMMAND forge2d-pong-tests)
+endif()
+
 # --- OneShot Tests --- #
 add_executable(forge2d-oneshot-tests OneShotTests.cpp)
 
