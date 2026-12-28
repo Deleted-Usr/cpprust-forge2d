@@ -73,6 +73,7 @@ add_library(
     platform/opengl/buffer/Buffer.cpp
     platform/opengl/array/VertexArray.cpp
     src/physics/collision/Collisions2D.cpp
+    src/physics/collision/Collider2D.cpp
 )
 
 # Namespaced alias, so consumers can write `target_link_libraries(game PRIVATE forge2d::forge2d)`.

@@ -1,9 +1,13 @@
-#include <forge2d/physics/collision/Collisions2D.hpp>
+#include <forge2d/physics/collision/AABB.hpp>
+#include <forge2d/physics/collision/Circle.hpp>
 
 #include <algorithm>
+#include <optional>
 
-namespace forge::physics::collision
+namespace forge::internal::physics::collision
 {
+    using namespace forge::physics::collision;
+
     // Circle vs Circle
     [[nodiscard]]
     bool intersects(const Circle& a, const Circle& b)
