@@ -6,8 +6,19 @@
 //  Built-in UI using the renderer and input system (based off of Java version)
 //  Built-in debug panel
 //  New proposed project structure
-//  When implementing 3D, target low-poly/psx-style games to being with
+//  When implementing 3D, target low-poly/psx-style games to begin with
 //  Sprite Sheet Animation type (public SheetAnimation spriteAnimation;)
+
+// TODO - Collision / Physics System
+//  Polygon Collider
+//  Compound Collider
+//  Oriented Bound Box Collision
+//  Debug Drawing
+//  Raycasting (Detect collisions along a ray)
+//  Collision Layers (Filter which objects can interact)
+//  Triggers (Detect overlap without physical response)
+//  Shape Casting (Detect collisions along a movement path)
+//  Collision Events (onEnter, onStay, onExit callbacks)
 
 Engine Systems from Unreal Engine 5, Unity, and Godot:
  - Unreal Engine 5: Input System
@@ -20,3 +31,6 @@ Engine Systems from Unreal Engine 5, Unity, and Godot:
  - Godot 4: Animation Systems
     - Single AnimationPlayer under an object, code calls anim.play("myAnim")
     - Same style sequencer/timeline from Godot
+
+// TODO for platformer -
+//  Have a polygon collider trace the shape of the tilemap so tiles aren't individual colliders

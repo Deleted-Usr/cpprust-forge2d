@@ -103,6 +103,29 @@ namespace
                         }
                     );
                 }
+
+                if (bool drawCapsule = false)
+                {
+                    renderer.drawCircle(
+                       { 50, 45 },
+                       42,
+                       forge::colours::Green
+                   );
+
+                    renderer.drawCircle(
+                        { 50, 100 },
+                        42,
+                        forge::colours::Green
+                    );
+
+                    renderer.drawRect(
+                        forge::math::Transform2D {
+                            .position = { 8.0f, 45.0f },
+                            .scale    = { 84.0f, 55.0f }
+                        },
+                        forge::colours::Green
+                    );
+                }
             }
     };
 }

@@ -1,10 +1,14 @@
 #include <forge2d/physics/collision/Collider2D.hpp>
 
-#include "internal/Collisions2D.hpp"
+#include <physics/collision/internal/Collisions2D.hpp>
+#include <physics/collision/internal/AABB.hpp>
+#include <physics/collision/internal/Circle.hpp>
+#include <physics/collision/internal/Capsule.hpp>
 
 #include <cmath>
 #include <stdexcept>
 #include <type_traits>
+#include <algorithm>
 
 namespace forge::physics
 {
@@ -47,6 +51,37 @@ namespace forge::physics
 
         return Collider2D(
             CircleShape { config.radius },
+            config.offset
+        );
+    }
+
+    Collider2D Collider2D::capsule(const CapsuleColliderConfig& config)
+    {
+        if (
+            !std::isfinite(config.radius) ||
+            !std::isfinite(config.length) ||
+            !isFinite(config.offset) ||
+            config.radius < 0.0f ||
+            config.length < 0.0f ||
+            config.radius > config.length * 0.5f
+        )
+        {
+            throw std::invalid_argument(
+                "Invalid capsule collider dimensions"
+            );
+        }
+
+        const float halfLength = config.length * 0.5f - config.radius;
+
+        const math::Vec2 halfSegment = config.axis == CapsuleAxis::Vertical
+                ? math::Vec2 { 0.0f, halfLength }
+                : math::Vec2 { halfLength, 0.0f };
+
+        return Collider2D(
+            CapsuleShape {
+                .halfSegment = halfSegment,
+                .radius      = config.radius,
+            },
             config.offset
         );
     }
@@ -106,9 +141,17 @@ namespace forge::physics
             {
                 return collision::AABB::fromPositionSize(origin, shape.size);
             }
-            else
+            else if constexpr (std::is_same_v<T, CircleShape>)
             {
                 return collision::Circle { .centre = origin, .radius = shape.radius };
+            }
+            else if constexpr (std::is_same_v<T, CapsuleShape>)
+            {
+                return collision::Capsule {
+                    .start  = origin - shape.halfSegment,
+                    .end    = origin + shape.halfSegment,
+                    .radius = shape.radius,
+                };
             }
         };
 
@@ -166,11 +209,23 @@ namespace forge::physics
         return std::holds_alternative<CircleShape>(shape_);
     }
 
+    bool Collider2D::isCapsule() const
+    {
+        return std::holds_alternative<CapsuleShape>(shape_);
+    }
+
     math::Vec2 Collider2D::getSize() const
     {
         if (const auto* box = std::get_if<BoxShape>(&shape_))
         {
             return box->size;
+        }
+
+        if (const auto* capsule = std::get_if<CapsuleShape>(&shape_))
+        {
+            const float diameter = capsule->radius * 2.f;
+
+            return capsule->halfSegment * 2.f + math::Vec2 { diameter, diameter };
         }
 
         const float diameter = std::get<CircleShape>(shape_).radius * 2.f;
