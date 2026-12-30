@@ -3,15 +3,12 @@ add_executable(
 
     src/main.cpp
     src/PlatformerGame.cpp
-    src/PlatformerGame.hpp
-    src/assets/Assets.hpp
+    src/TileMap.cpp
+    src/Character.cpp
+    src/Player.cpp
+    src/Enemy.cpp
+    src/Pistol.cpp
     src/assets/Assets.cpp
-
-    # EXAMPLES
-    # src/Platformer.cpp
-    # src/Player.cpp
-    # src/Enemy.cpp
-    # src/Weapon.cpp
 )
 
 target_compile_features(

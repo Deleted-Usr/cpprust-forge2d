@@ -4,7 +4,7 @@
 #include <string>
 #include <string_view>
 
-#include <forge2d/assets/AssetId.hpp>
+#include <forge2d/assets/AssetID.hpp>
 #include <forge2d/assets/AssetManager.hpp>
 
 /// Central registry of every asset path in the platformer.
@@ -47,6 +47,13 @@ namespace platformer::assets
         inline constexpr TextureAsset COIN_SPIN { "Collectables/Animations/CoinSpin16x16.png" };
     }
 
+    // Art carried over from the original SFML version of the game.
+    namespace original
+    {
+        inline constexpr TextureAsset HEART { "heart.png" };
+        inline constexpr TextureAsset COIN  { "coin.png" };
+    }
+
     // C++ has no Enum.values(), so every one-off asset must also be listed here
     // for preloadAll(). Forgetting one isn't an error; it just loads lazily on first use.
     inline constexpr std::array kAllTextures {
@@ -54,6 +61,7 @@ namespace platformer::assets
         player::IDLE, player::WALK, player::JUMP, player::ARMS, player::ARMS_SWORD_SWING,
         enemy::IDLE, enemy::WALK, enemy::DIE,
         pickups::COIN_SPIN,
+        original::HEART, original::COIN,
     };
 
     // --- Indexed terrain families ---
