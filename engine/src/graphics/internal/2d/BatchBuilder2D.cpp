@@ -1,4 +1,4 @@
-#include "BatchBuilder2D.hpp"
+#include "../BatchBuilder2D.hpp"
 
 #include <algorithm>
 #include <array>

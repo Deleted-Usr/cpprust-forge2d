@@ -1,7 +1,7 @@
 #include "TestSupport.hpp"
 #include <forge2d/graphics/Camera2D.hpp>
-#include <graphics/internal/BatchBuilder2D.hpp>
-#include <graphics/internal/RenderView2D.hpp>
+#include <../engine/src/graphics/internal/2d/BatchBuilder2D.hpp>
+#include <../engine/src/graphics/internal/2d/RenderView2D.hpp>
 #include <numbers>
 
 using namespace forge;

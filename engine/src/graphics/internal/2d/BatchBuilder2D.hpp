@@ -5,7 +5,7 @@
 #include <forge2d/graphics/Colour.hpp>
 #include <forge2d/math/Transform2D.hpp>
 
-#include "RenderBatch2D.hpp"
+#include "../RenderBatch2D.hpp"
 
 namespace forge::internal
 {

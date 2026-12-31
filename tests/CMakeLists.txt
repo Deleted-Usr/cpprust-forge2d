@@ -16,6 +16,12 @@ target_link_libraries(forge2d-glfw-input-tests PRIVATE forge2d glfw)
 add_test(NAME forge2d-glfw-input COMMAND forge2d-glfw-input-tests)
 set_tests_properties(forge2d-glfw-input PROPERTIES SKIP_RETURN_CODE 77)
 
+# --- Math Tests --- #
+add_executable(forge2d-math-tests MathTests.cpp)
+
+target_link_libraries(forge2d-math-tests PRIVATE forge2d)
+add_test(NAME forge2d-math COMMAND forge2d-math-tests)
+
 # --- Collision Tests --- #
 add_executable(forge2d-collision-tests CollisionTests.cpp)
 

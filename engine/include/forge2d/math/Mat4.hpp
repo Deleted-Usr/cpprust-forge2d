@@ -1,12 +1,13 @@
 #pragma once
 
 /// @file Mat4.hpp
-/// @brief 4×4 matrices for 2D transforms and projections.
+/// @brief 4×4 matrices for 2D and 3D transforms and projections.
 
 #include <array>
 #include <cstddef>
 
 #include <forge2d/math/Vec2.hpp>
+#include <forge2d/math/Vec3.hpp>
 #include <forge2d/math/Vec4.hpp>
 
 namespace forge::math
@@ -17,8 +18,8 @@ namespace forge::math
     /// matrix is applied first: `translate(p) * rotate(r) * scale(s)` scales, then rotates, then
     /// translates.
     ///
-    /// Games rarely need it directly: `Transform2D`, `Camera2D` and `Renderer2D` build the
-    /// matrices they need. A default-constructed matrix is the identity.
+    /// Games rarely need it directly: `Transform2D`, `Transform3D`, `Camera2D` and
+    /// `Renderer2D` build the matrices they need. A default-constructed matrix is the identity.
     ///
     /// @code
     /// using forge::math::Mat4;
@@ -47,18 +48,41 @@ namespace forge::math
             [[nodiscard]]
             static Mat4 translate(const Vec2& translation);
 
+            /// @brief A matrix that moves points by @p translation in X, Y and Z.
+            [[nodiscard]]
+            static Mat4 translate(const Vec3& translation);
+
             /// @brief A matrix that rotates points around the origin, in the XY plane.
             ///
-            /// @param radians Rotation angle. Because +Y points down on screen, a positive angle
+            /// This is a rotation around the Z axis, so it's also the Z (roll) rotation in 3D.
+            /// There, +Y points up, so a positive angle looks counter-clockwise from +Z.
+            ///
+            /// @param radians Rotation angle. In 2D, +Y points down on screen, so a positive angle
             ///                turns things **clockwise** on screen.
             [[nodiscard]]
             static Mat4 rotate(float radians);
+
+            /// @brief A matrix that rotates 3D points around the X axis (pitch).
+            ///
+            /// @param radians Rotation angle. A positive angle turns +Y towards +Z.
+            [[nodiscard]]
+            static Mat4 rotateX(float radians);
+
+            /// @brief A matrix that rotates 3D points around the Y axis (yaw).
+            ///
+            /// @param radians Rotation angle. A positive angle turns +Z towards +X.
+            [[nodiscard]]
+            static Mat4 rotateY(float radians);
 
             /// @brief A matrix that scales points by @p scale in X and Y, relative to the origin.
             ///
             /// Z is left unchanged.
             [[nodiscard]]
             static Mat4 scale(const Vec2& scale);
+
+            /// @brief A matrix that scales points by @p scale in X, Y and Z, relative to the origin.
+            [[nodiscard]]
+            static Mat4 scale(const Vec3& scale);
 
             /// @brief An orthographic projection that maps the given box to OpenGL clip space
             ///        (-1 to 1 on each axis).

@@ -1,4 +1,4 @@
-#include "GlyphAtlas.hpp"
+#include "../GlyphAtlas.hpp"
 #include <bit>
 #include <opengl/OpenGLRenderer2D.hpp>
 

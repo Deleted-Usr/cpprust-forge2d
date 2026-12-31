@@ -3,8 +3,8 @@
 #include <map>
 #include <unordered_map>
 #include <vector>
-#include "AtlasPacker.hpp"
-#include "FontData.hpp"
+#include "../AtlasPacker.hpp"
+#include "../FontData.hpp"
 
 namespace forge::internal
 {

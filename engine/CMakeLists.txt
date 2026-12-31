@@ -20,6 +20,7 @@ add_library(
 
     src/math/Mat4.cpp
     src/math/Transform2D.cpp
+    src/math/Transform3D.cpp
 
     src/time/Time.cpp
     src/time/Clock.cpp
@@ -33,9 +34,11 @@ add_library(
     src/graphics/Texture2D.cpp
     src/graphics/Camera2D.cpp
     src/graphics/Font.cpp
-    src/graphics/internal/GlyphAtlas.cpp
-    src/graphics/internal/TextRenderer.cpp
-    src/graphics/internal/BatchBuilder2D.cpp
+    src/graphics/internal/text/GlyphAtlas.cpp
+    src/graphics/internal/text/TextRenderer.cpp
+    src/graphics/internal/2d/BatchBuilder2D.cpp
+
+    src/graphics/Renderer3D.cpp
 
     # --------------------------------------------------------
     # Images
@@ -71,8 +74,8 @@ add_library(
     # --------------------------------------------------------
 
     platform/opengl/OpenGLContext.cpp
-    platform/opengl/OpenGLRenderer2D.cpp
     platform/opengl/OpenGLDebug.cpp
+    platform/opengl/OpenGLRenderer2D.cpp
 
     platform/opengl/shaders/Shader.cpp
     platform/opengl/textures/GPUTexture.cpp

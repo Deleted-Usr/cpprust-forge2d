@@ -8,6 +8,9 @@
 //  New proposed project structure
 //  When implementing 3D, target low-poly/psx-style games to begin with
 //  Sprite Sheet Animation type (public SheetAnimation spriteAnimation;)
+//  Separate render passes, so a 3d camera can render only selected passes, or models render above others
+//  Objects can be put on custom ground layer, and a Character class will automatically collide with them
+//  Maybe draw UI directly to the camera using a lambda: Camera.drawUI({ hud.draw() });
 
 // TODO - Collision / Physics System
 //  Polygon Collider

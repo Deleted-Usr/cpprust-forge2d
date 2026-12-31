@@ -6,7 +6,7 @@
 #include <forge2d/assets/Image.hpp>
 #include <forge2d/debug/Assert.hpp>
 #include <forge2d/graphics/Texture2D.hpp>
-#include <graphics/internal/RenderBatch2D.hpp>
+#include <../../src/graphics/internal/2d/RenderBatch2D.hpp>
 #include <graphics/internal/RenderView2D.hpp>
 #include <opengl/textures/GPUTexture.hpp>
 

@@ -1,13 +1,14 @@
 #include <forge2d/graphics/Renderer2D.hpp>
 
 #include <cmath>
+
 #include <forge2d/debug/Assert.hpp>
 #include <forge2d/graphics/Camera2D.hpp>
 #include <forge2d/graphics/Texture2D.hpp>
-#include <graphics/internal/BatchBuilder2D.hpp>
-#include <graphics/internal/RenderView2D.hpp>
+#include <internal/2d/BatchBuilder2D.hpp>
+#include <internal/2d/RenderView2D.hpp>
 #include <graphics/internal/TextureAccess.hpp>
-#include <graphics/internal/TextRenderer.hpp>
+#include <internal/text/TextRenderer.hpp>
 #include <opengl/OpenGLRenderer2D.hpp>
 
 namespace forge

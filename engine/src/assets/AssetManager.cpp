@@ -12,7 +12,7 @@
 
 #include <forge2d/assets/AssetCache.hpp>
 
-#include <graphics/internal/FontData.hpp>
+#include <../graphics/internal/text/FontData.hpp>
 
 namespace forge
 {

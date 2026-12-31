@@ -38,6 +38,17 @@ namespace forge::math
         return result;
     }
 
+    Mat4 Mat4::translate(const Vec3& translation)
+    {
+        Mat4 result = identity();
+
+        result.at(0, 3) = translation.x;
+        result.at(1, 3) = translation.y;
+        result.at(2, 3) = translation.z;
+
+        return result;
+    }
+
     Mat4 Mat4::rotate(float radians)
     {
         Mat4 result = identity();
@@ -61,12 +72,65 @@ namespace forge::math
         return result;
     }
 
+    Mat4 Mat4::rotateX(float radians)
+    {
+        Mat4 result = identity();
+
+        const float cosine = std::cos(radians);
+        const float sine   = std::sin(radians);
+
+        // [  1    0     0   0 ]
+        // [  0   cos  -sin  0 ]
+        // [  0   sin   cos  0 ]
+        // [  0    0     0   1 ]
+
+        result.at(1, 1) = cosine;
+        result.at(1, 2) = -sine;
+
+        result.at(2, 1) = sine;
+        result.at(2, 2) = cosine;
+
+        return result;
+    }
+
+    Mat4 Mat4::rotateY(float radians)
+    {
+        Mat4 result = identity();
+
+        const float cosine = std::cos(radians);
+        const float sine   = std::sin(radians);
+
+        // [  cos  0   sin  0 ]
+        // [   0   1    0   0 ]
+        // [ -sin  0   cos  0 ]
+        // [   0   0    0   1 ]
+
+        result.at(0, 0) = cosine;
+        result.at(0, 2) = sine;
+
+        result.at(2, 0) = -sine;
+        result.at(2, 2) = cosine;
+
+        return result;
+    }
+
     Mat4 Mat4::scale(const Vec2& scale)
     {
         Mat4 result = identity();
 
         result.at(0, 0) = scale.x;
         result.at(1, 1) = scale.y;
+
+        return result;
+    }
+
+    Mat4 Mat4::scale(const Vec3& scale)
+    {
+        Mat4 result = identity();
+
+        result.at(0, 0) = scale.x;
+        result.at(1, 1) = scale.y;
+        result.at(2, 2) = scale.z;
 
         return result;
     }
