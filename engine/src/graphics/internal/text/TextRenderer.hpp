@@ -1,7 +1,7 @@
 #pragma once
 
 #include <functional>
-#include "../BatchBuilder2D.hpp"
+#include <graphics/internal/2d/BatchBuilder2D.hpp>
 #include "GlyphAtlas.hpp"
 
 namespace forge::internal

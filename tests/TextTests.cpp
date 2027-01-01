@@ -3,8 +3,8 @@
 #include <fstream>
 #include <iterator>
 
-#include <graphics/internal/FontData.hpp>
-#include <../engine/src/graphics/internal/text/AtlasPacker.hpp>
+#include <graphics/internal/text/FontData.hpp>
+#include <graphics/internal/text/AtlasPacker.hpp>
 #include <forge2d/assets/AssetError.hpp>
 
 using namespace forge;

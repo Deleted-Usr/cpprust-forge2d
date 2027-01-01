@@ -1,4 +1,4 @@
-#include "../TextRenderer.hpp"
+#include "TextRenderer.hpp"
 
 #include <forge2d/debug/Assert.hpp>
 

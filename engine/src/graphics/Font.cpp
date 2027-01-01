@@ -1,7 +1,7 @@
 #include <forge2d/graphics/Font.hpp>
 
 #include <forge2d/assets/AssetError.hpp>
-#include <internal/text/FontData.hpp>
+#include <graphics/internal/text/FontData.hpp>
 
 #include <stdexcept>
 

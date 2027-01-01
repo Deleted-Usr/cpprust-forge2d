@@ -5,10 +5,10 @@
 #include <forge2d/debug/Assert.hpp>
 #include <forge2d/graphics/Camera2D.hpp>
 #include <forge2d/graphics/Texture2D.hpp>
-#include <internal/2d/BatchBuilder2D.hpp>
-#include <internal/2d/RenderView2D.hpp>
+#include <graphics/internal/2d/BatchBuilder2D.hpp>
+#include <graphics/internal/2d/RenderView2D.hpp>
 #include <graphics/internal/TextureAccess.hpp>
-#include <internal/text/TextRenderer.hpp>
+#include <graphics/internal/text/TextRenderer.hpp>
 #include <opengl/OpenGLRenderer2D.hpp>
 
 namespace forge
